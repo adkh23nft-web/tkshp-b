@@ -393,3 +393,544 @@
     <div class="modal" style="max-width:400px;">
       <div class="modal-header">
         <h3>管理者ログイン</h3>
+<button type="button" class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+      </div>
+      <form onsubmit="submitLogin(event)">
+        <div class="form-group">
+          <label for="loginPw">パスワード</label>
+          <input type="password" id="loginPw" class="form-control" required placeholder="初期パスワード: changeme" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('loginModal')">キャンセル</button>
+          <button type="submit" class="btn">ログイン</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="pwModal" class="modal-backdrop">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-header">
+        <h3>パスワード変更</h3>
+        <button type="button" class="close-btn" onclick="closeModal('pwModal')">&times;</button>
+      </div>
+      <form onsubmit="submitChangePw(event)">
+        <div class="form-group">
+          <label for="newPw">新しいパスワード</label>
+          <input type="password" id="newPw" class="form-control" required minlength="4" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('pwModal')">キャンセル</button>
+          <button type="submit" class="btn">変更する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="heroModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>看板（ヘッダー）の編集</h3>
+        <button type="button" class="close-btn" onclick="closeModal('heroModal')">&times;</button>
+      </div>
+      <form onsubmit="applyHeroEdit(event)">
+        <div class="form-group">
+          <label for="editHeroTitle">店舗名・メインタイトル</label>
+          <input type="text" id="editHeroTitle" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="editHeroSub">サブタイトル・キャッチコピー</label>
+          <textarea id="editHeroSub" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editHeroImgFile">背景画像（任意）</label>
+          <input type="file" id="editHeroImgFile" class="form-control" accept="image/*" onchange="handleImageUpload(this, 'hero')" />
+          <div id="heroImgPreview" class="preview-box"></div>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="clearHeroImg()">画像を削除</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('heroModal')">キャンセル</button>
+          <button type="submit" class="btn">反映する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="blockModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="blockModalTitle">HP枠の編集</h3>
+        <button type="button" class="close-btn" onclick="closeModal('blockModal')">&times;</button>
+      </div>
+      <form onsubmit="applyBlockEdit(event)">
+        <input type="hidden" id="editBlockIndex" value="-1" />
+        <div class="form-group">
+          <label for="editBlockTitle">見出し（タイトル）</label>
+          <input type="text" id="editBlockTitle" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="editBlockWidth">表示幅（PC表示時）</label>
+          <select id="editBlockWidth" class="form-control">
+            <option value="half">半幅（2列グリッドの1枠）</option>
+            <option value="full">全幅（横いっぱい1列）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editBlockText">本文</label>
+          <textarea id="editBlockText" class="form-control" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editBlockImgFile">画像（任意）</label>
+          <input type="file" id="editBlockImgFile" class="form-control" accept="image/*" onchange="handleImageUpload(this, 'block')" />
+          <div id="blockImgPreview" class="preview-box"></div>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="clearBlockImg()">画像を削除</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editBlockBtnText">リンクボタン文字（任意）</label>
+          <input type="text" id="editBlockBtnText" class="form-control" placeholder="例: ご予約はこちら / メニュー詳細" />
+        </div>
+        <div class="form-group">
+          <label for="editBlockBtnUrl">リンク先URL（任意）</label>
+          <input type="text" id="editBlockBtnUrl" class="form-control" placeholder="例: https://example.com または tel:000-0000-0000" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('blockModal')">キャンセル</button>
+          <button type="submit" class="btn">反映する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="postViewModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="viewPostTitle">記事タイトル</h3>
+        <button type="button" class="close-btn" onclick="closeModal('postViewModal')">&times;</button>
+      </div>
+      <div id="viewPostDate" class="post-detail-date"></div>
+      <img id="viewPostImg" src="" alt="" style="display:none; margin-bottom:12px;" />
+      <div id="viewPostText" class="post-detail-text"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('postViewModal')">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="postEditModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="postEditModalTitle">ブログ記事の作成</h3>
+        <button type="button" class="close-btn" onclick="closeModal('postEditModal')">&times;</button>
+      </div>
+      <form onsubmit="submitPostSave(event)">
+        <input type="hidden" id="editPostId" value="" />
+        <div class="form-group">
+          <label for="editPostDate">日付</label>
+          <input type="date" id="editPostDate" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="editPostTitle">記事タイトル</label>
+          <input type="text" id="editPostTitle" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="editPostText">本文</label>
+          <textarea id="editPostText" class="form-control" rows="7" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="editPostImgFile">画像（任意）</label>
+          <input type="file" id="editPostImgFile" class="form-control" accept="image/*" onchange="handleImageUpload(this, 'post')" />
+          <div id="postImgPreview" class="preview-box"></div>
+          <div style="margin-top:6px;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="clearPostImg()">画像を削除</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('postEditModal')">キャンセル</button>
+          <button type="submit" class="btn">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let adminPw = "";
+    let pageData = { title: "店舗名", sub: "店舗の紹介文が入ります。", heroImg: "", blocks: [] };
+    let postsList = [];
+    let tempHeroImg = "", tempBlockImg = "", tempPostImg = "";
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const savedPw = sessionStorage.getItem("admin_pw");
+      if (savedPw) await verifyLogin(savedPw, true);
+      await Promise.all([loadPageData(), loadPostsList()]);
+    });
+
+    async function apiFetch(url, options = {}) {
+      const headers = options.headers || {};
+      if (adminPw) headers["x-pw"] = adminPw;
+      if (options.body && typeof options.body === "object") {
+        headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(options.body);
+      }
+      const res = await fetch(url, { ...options, headers });
+      if (!res.ok) throw new Error(await res.text().catch(() => "") || "Error");
+      const ct = res.headers.get("content-type") || "";
+      return ct.includes("application/json") ? res.json() : res.text();
+    }
+
+    function openLoginModal() {
+      document.getElementById("loginPw").value = "";
+      openModal("loginModal");
+    }
+
+    async function submitLogin(e) {
+      e.preventDefault();
+      await verifyLogin(document.getElementById("loginPw").value, false);
+    }
+
+    async function verifyLogin(pw, silent) {
+      try {
+        const res = await fetch("/api/login", { method: "POST", headers: { "x-pw": pw } });
+        if (!res.ok) throw new Error("Auth failed");
+        adminPw = pw;
+        sessionStorage.setItem("admin_pw", pw);
+        document.body.classList.add("is-admin");
+        document.getElementById("adminBar").classList.add("active");
+        document.getElementById("adminLoginBtn").style.display = "none";
+        closeModal("loginModal");
+      } catch (err) {
+        sessionStorage.removeItem("admin_pw");
+        if (!silent) alert("パスワードが違います。");
+      }
+    }
+
+    function logout() {
+      adminPw = "";
+      sessionStorage.removeItem("admin_pw");
+      document.body.classList.remove("is-admin");
+      document.getElementById("adminBar").classList.remove("active");
+      document.getElementById("adminLoginBtn").style.display = "inline-block";
+    }
+
+    function openPwModal() {
+      document.getElementById("newPw").value = "";
+      openModal("pwModal");
+    }
+
+    async function submitChangePw(e) {
+      e.preventDefault();
+      const pw = document.getElementById("newPw").value.trim();
+      if (!pw) return;
+      try {
+        await apiFetch("/api/password", { method: "POST", body: { pw } });
+        adminPw = pw;
+        sessionStorage.setItem("admin_pw", pw);
+        closeModal("pwModal");
+        alert("パスワードを変更しました。");
+      } catch (err) {
+        alert("パスワード変更に失敗しました。");
+      }
+    }
+コードは注意してご使用ください。
+async function loadPageData() {
+try {
+const data = await apiFetch("/api/page");
+if (data && typeof data === "object") {
+pageData = {
+title: data.title || "店舗名",
+sub: data.sub || "",
+heroImg: data.heroImg || "",
+blocks: Array.isArray(data.blocks) ? data.blocks : []
+};
+}
+} catch (err) {}
+renderPage();
+}
+function renderPage() {
+document.title = pageData.title || "店舗ホームページ";
+document.getElementById("heroTitle").textContent = pageData.title || "";
+document.getElementById("heroSub").textContent = pageData.sub || "";
+document.getElementById("footerTitle").textContent = "© " + (pageData.title || "店舗ホームページ");
+const heroEl = document.getElementById("heroSection");
+if (pageData.heroImg) {
+heroEl.style.backgroundImage = "url(" + pageData.heroImg + ")";
+heroEl.classList.add("has-img");
+} else {
+heroEl.style.backgroundImage = "";
+heroEl.classList.remove("has-img");
+}
+const grid = document.getElementById("hpGrid");
+grid.innerHTML = "";
+if (pageData.blocks.length === 0) {
+grid.innerHTML = '現在表示する案内情報はありません。';
+return;
+}
+pageData.blocks.forEach((b, idx) => {
+const card = document.createElement("article");
+card.className = "hp-block " + (b.width === "full" ? "full" : "half");
+let imgHtml = b.img ? '' : "";
+let btnHtml = (b.btnText && b.btnUrl)
+? '' + escapeHtml(b.btnText) + ''
+: "";
+card.innerHTML =
+'' + escapeHtml(b.title) + '' +
+imgHtml +
+'' + escapeHtml(b.text) + '' +
+btnHtml +
+'' +
+'<button type="button" class="btn btn-sm btn-outline" onclick="moveBlock(' + idx + ', -1)" ' + (idx === 0 ? "disabled" : "") + '>↑ 上へ' +
+'<button type="button" class="btn btn-sm btn-outline" onclick="moveBlock(' + idx + ', 1)" ' + (idx === pageData.blocks.length - 1 ? "disabled" : "") + '>↓ 下へ' +
+'編集' +
+'削除' +
+'';
+grid.appendChild(card);
+});
+}
+async function savePageData() {
+try {
+await apiFetch("/api/page", { method: "POST", body: pageData });
+alert("ホームページの内容を保存しました。");
+} catch (err) {
+alert("保存に失敗しました。ログイン状態を確認してください。");
+}
+}
+function openHeroModal() {
+document.getElementById("editHeroTitle").value = pageData.title || "";
+document.getElementById("editHeroSub").value = pageData.sub || "";
+document.getElementById("editHeroImgFile").value = "";
+tempHeroImg = pageData.heroImg || "";
+renderImgPreview("heroImgPreview", tempHeroImg);
+openModal("heroModal");
+}
+function clearHeroImg() {
+tempHeroImg = "";
+document.getElementById("editHeroImgFile").value = "";
+renderImgPreview("heroImgPreview", "");
+}
+function applyHeroEdit(e) {
+e.preventDefault();
+pageData.title = document.getElementById("editHeroTitle").value.trim();
+pageData.sub = document.getElementById("editHeroSub").value;
+pageData.heroImg = tempHeroImg;
+renderPage();
+closeModal("heroModal");
+}
+function openBlockModal(idx) {
+document.getElementById("editBlockIndex").value = idx;
+document.getElementById("editBlockImgFile").value = "";
+if (idx >= 0 && pageData.blocks[idx]) {
+const b = pageData.blocks[idx];
+document.getElementById("blockModalTitle").textContent = "HP枠の編集";
+document.getElementById("editBlockTitle").value = b.title || "";
+document.getElementById("editBlockWidth").value = b.width || "half";
+document.getElementById("editBlockText").value = b.text || "";
+document.getElementById("editBlockBtnText").value = b.btnText || "";
+document.getElementById("editBlockBtnUrl").value = b.btnUrl || "";
+tempBlockImg = b.img || "";
+} else {
+document.getElementById("blockModalTitle").textContent = "HP枠の追加";
+document.getElementById("editBlockTitle").value = "";
+document.getElementById("editBlockWidth").value = "half";
+document.getElementById("editBlockText").value = "";
+document.getElementById("editBlockBtnText").value = "";
+document.getElementById("editBlockBtnUrl").value = "";
+tempBlockImg = "";
+}
+renderImgPreview("blockImgPreview", tempBlockImg);
+openModal("blockModal");
+}
+function clearBlockImg() {
+tempBlockImg = "";
+document.getElementById("editBlockImgFile").value = "";
+renderImgPreview("blockImgPreview", "");
+}
+function applyBlockEdit(e) {
+e.preventDefault();
+const idx = parseInt(document.getElementById("editBlockIndex").value, 10);
+const item = {
+title: document.getElementById("editBlockTitle").value.trim(),
+width: document.getElementById("editBlockWidth").value,
+text: document.getElementById("editBlockText").value,
+img: tempBlockImg,
+btnText: document.getElementById("editBlockBtnText").value.trim(),
+btnUrl: document.getElementById("editBlockBtnUrl").value.trim()
+};
+if (idx >= 0) pageData.blocks[idx] = item;
+else pageData.blocks.push(item);
+renderPage();
+closeModal("blockModal");
+}
+function moveBlock(idx, dir) {
+const target = idx + dir;
+if (target < 0 || target >= pageData.blocks.length) return;
+const tmp = pageData.blocks[idx];
+pageData.blocks[idx] = pageData.blocks[target];
+pageData.blocks[target] = tmp;
+renderPage();
+}
+function deleteBlock(idx) {
+if (!confirm("このHP枠を削除しますか？（上部の「HPを保存」を押すまで確定しません）")) return;
+pageData.blocks.splice(idx, 1);
+renderPage();
+}
+async function loadPostsList() {
+try {
+const list = await apiFetch("/api/posts");
+postsList = Array.isArray(list) ? list : [];
+} catch (err) {
+postsList = [];
+}
+renderPostsList();
+}
+function renderPostsList() {
+const container = document.getElementById("blogList");
+container.innerHTML = "";
+if (postsList.length === 0) {
+container.innerHTML = 'まだお知らせ・ブログ記事はありません。';
+return;
+}
+postsList.forEach((post) => {
+const el = document.createElement("div");
+el.className = "blog-item";
+el.onclick = () => openPostView(post.id);
+const imgBadge = post.hasImage ? '画像あり' : "";
+el.innerHTML =
+'' + escapeHtml(post.date || "") + '' + imgBadge + '' +
+'' + escapeHtml(post.title || "") + '' +
+'' + escapeHtml(post.summary || "") + '' +
+'' +
+'編集' +
+'削除' +
+'';
+container.appendChild(el);
+});
+}
+async function openPostView(id) {
+try {
+const post = await apiFetch("/api/post?id=" + encodeURIComponent(id));
+document.getElementById("viewPostTitle").textContent = post.title || "";
+document.getElementById("viewPostDate").textContent = post.date || "";
+document.getElementById("viewPostText").textContent = post.text || "";
+const imgEl = document.getElementById("viewPostImg");
+if (post.image) {
+imgEl.src = post.image;
+imgEl.style.display = "block";
+} else {
+imgEl.src = "";
+imgEl.style.display = "none";
+}
+openModal("postViewModal");
+} catch (err) {
+alert("記事の読み込みに失敗しました。");
+}
+}
+async function openPostEditor(id = "") {
+document.getElementById("editPostImgFile").value = "";
+if (id) {
+try {
+const post = await apiFetch("/api/post?id=" + encodeURIComponent(id));
+document.getElementById("postEditModalTitle").textContent = "ブログ記事の編集";
+document.getElementById("editPostId").value = post.id || id;
+document.getElementById("editPostDate").value = post.date || todayStr();
+document.getElementById("editPostTitle").value = post.title || "";
+document.getElementById("editPostText").value = post.text || "";
+tempPostImg = post.image || "";
+renderImgPreview("postImgPreview", tempPostImg);
+openModal("postEditModal");
+} catch (err) {
+alert("記事データの取得に失敗しました。");
+}
+} else {
+document.getElementById("postEditModalTitle").textContent = "ブログ新規投稿";
+document.getElementById("editPostId").value = "";
+document.getElementById("editPostDate").value = todayStr();
+document.getElementById("editPostTitle").value = "";
+document.getElementById("editPostText").value = "";
+tempPostImg = "";
+renderImgPreview("postImgPreview", "");
+openModal("postEditModal");
+}
+}
+function clearPostImg() {
+tempPostImg = "";
+document.getElementById("editPostImgFile").value = "";
+renderImgPreview("postImgPreview", "");
+}
+async function submitPostSave(e) {
+e.preventDefault();
+const id = document.getElementById("editPostId").value || String(Date.now());
+const payload = {
+id,
+date: document.getElementById("editPostDate").value,
+title: document.getElementById("editPostTitle").value.trim(),
+text: document.getElementById("editPostText").value,
+image: tempPostImg
+};
+try {
+await apiFetch("/api/post/save", { method: "POST", body: payload });
+closeModal("postEditModal");
+await loadPostsList();
+alert("記事を保存しました。");
+} catch (err) {
+alert("記事の保存に失敗しました。");
+}
+}
+async function deletePost(id) {
+if (!confirm("この記事を削除しますか？")) return;
+try {
+await apiFetch("/api/post/delete", { method: "POST", body: { id } });
+await loadPostsList();
+} catch (err) {
+alert("削除に失敗しました。");
+}
+}
+function handleImageUpload(input, target) {
+const file = input.files && input.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = (ev) => {
+const img = new Image();
+img.onload = () => {
+const maxW = 900;
+let w = img.width, h = img.height;
+if (w > maxW) {
+h = Math.round(h * (maxW / w));
+w = maxW;
+}
+const canvas = document.createElement("canvas");
+canvas.width = w;
+canvas.height = h;
+const ctx = canvas.getContext("2d");
+ctx.fillStyle = "#ffffff";
+ctx.fillRect(0, 0, w, h);
+ctx.drawImage(img, 0, 0, w, h);
+const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+if (target === "hero") { tempHeroImg = dataUrl; renderImgPreview("heroImgPreview", dataUrl); }
+else if (target === "block") { tempBlockImg = dataUrl; renderImgPreview("blockImgPreview", dataUrl); }
+else if (target === "post") { tempPostImg = dataUrl; renderImgPreview("postImgPreview", dataUrl); }
+};
+img.src = ev.target.result;
+};
+reader.readAsDataURL(file);
+}
+function renderImgPreview(containerId, dataUrl) {
+document.getElementById(containerId).innerHTML = dataUrl ? '' : "";
+}
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function todayStr() {
+const d = new Date();
+return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function escapeHtml(str) {
+return String(str ?? "")
+.replace(/&/g, "&")
+.replace(/</g, "<")
+.replace(/>/g, ">")
+.replace(/"/g, """)
+.replace(/'/g, "'");
+}
+function escapeAttr(str) { return escapeHtml(str); }
