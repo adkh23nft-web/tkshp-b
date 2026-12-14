@@ -398,7 +398,8 @@
       <form onsubmit="submitLogin(event)">
         <div class="form-group">
           <label for="loginPw">パスワード</label>
-          <input type="password" id="loginPw" class="form-control" required placeholder="初期パスワード: changeme" />
+                    <input type="password" id="loginPw" class="form-control" required />
+          <label style="font-weight:400;margin-top:8px;"><input type="checkbox" onchange="document.getElementById('loginPw').type=this.checked?'text':'password'" /> パスワードを表示</label>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal('loginModal')">キャンセル</button>
@@ -417,7 +418,8 @@
       <form onsubmit="submitChangePw(event)">
         <div class="form-group">
           <label for="newPw">新しいパスワード</label>
-          <input type="password" id="newPw" class="form-control" required minlength="4" />
+          <input type="password" id="newPw" class="form-control" required minlength="6" />
+          <label style="font-weight:400;margin-top:8px;"><input type="checkbox" onchange="document.getElementById('newPw').type=this.checked?'text':'password'" /> パスワードを表示</label>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" onclick="closeModal('pwModal')">キャンセル</button>
