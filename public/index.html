@@ -135,12 +135,12 @@
 <body>
 
   <div id="adminBar" class="admin-bar">
-    <div><strong>管理者モード</strong>（HP枠・看板の編集は「HPを保存」で確定）</div>
+    <div><strong>管理者モード</strong>（サイト枠・看板の編集は「サイトを保存」で確定）</div>
     <div class="admin-bar-actions">
       <button type="button" class="btn btn-sm" onclick="openHeroModal()">看板を編集</button>
-      <button type="button" class="btn btn-sm" onclick="openBlockModal(-1)">＋ HP枠を追加</button>
+      <button type="button" class="btn btn-sm" onclick="openBlockModal(-1)">＋ サイト枠を追加</button>
       <button type="button" class="btn btn-sm" onclick="openPostEditor()">＋ ブログ新規投稿</button>
-      <button type="button" class="btn btn-sm btn-outline" onclick="savePageData()">HPを保存</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="savePageData()">サイトを保存</button>
       <button type="button" class="btn btn-sm btn-outline" onclick="resetPageDefaults()">初期化</button>
       <button type="button" class="btn btn-sm btn-outline" onclick="openPwModal()">PW変更</button>
       <button type="button" class="btn btn-sm btn-danger" onclick="logout()">ログアウト</button>
@@ -252,7 +252,7 @@
   <div id="blockModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="blockModalTitle">HP枠の編集</h3>
+        <h3 id="blockModalTitle">サイト枠の編集</h3>
         <button type="button" class="close-btn" onclick="closeModal('blockModal')">&times;</button>
       </div>
       <form onsubmit="applyBlockEdit(event)">
@@ -481,11 +481,11 @@
     async function savePageData() {
       try {
         await apiFetch("/api/page", { method: "POST", body: pageData });
-        alert("ホームページの内容を保存しました。");
+        alert("サイトの内容を保存しました。");
       } catch (err) { alert("保存に失敗しました。ログイン状態を確認してください。"); }
     }
     function resetPageDefaults() {
-      if (!confirm("サイト名・キャッチコピー・見出し・背景画像を初期状態に戻しますか？\n（HP枠とブログ記事は残ります。「HPを保存」を押すまで確定しません）")) return;
+      if (!confirm("サイト名・キャッチコピー・見出し・背景画像を初期状態に戻しますか？\n（サイト枠とブログ記事は残ります。「サイトを保存」を押すまで確定しません）")) return;
       pageData.title = DEFAULTS.title;
       pageData.sub = DEFAULTS.sub;
       pageData.heroImg = "";
@@ -523,7 +523,7 @@
     function openBlockModal(i) {
       const b = pageData.blocks[i] || {};
       $("editBlockIndex").value = i;
-      $("blockModalTitle").textContent = i >= 0 ? "HP枠の編集" : "HP枠の追加";
+      $("blockModalTitle").textContent = i >= 0 ? "サイト枠の編集" : "サイト枠の追加";
       $("editBlockTitle").value = b.title || "";
       $("editBlockWidth").value = b.width || "half";
       $("editBlockText").value = b.text || "";
@@ -561,7 +561,7 @@
       renderPage();
     }
     function deleteBlock(i) {
-      if (!confirm("このHP枠を削除しますか？（「HPを保存」を押すまで確定しません）")) return;
+      if (!confirm("このサイト枠を削除しますか？（「サイトを保存」を押すまで確定しません）")) return;
       pageData.blocks.splice(i, 1);
       renderPage();
     }
