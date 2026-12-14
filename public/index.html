@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>店舗ホームページ</title>
+  <title>Web サイト</title>
   <style>
     :root {
       --bg: #f8f9fa; --surface: #ffffff; --text: #222222; --muted: #666666;
@@ -141,6 +141,7 @@
       <button type="button" class="btn btn-sm" onclick="openBlockModal(-1)">＋ HP枠を追加</button>
       <button type="button" class="btn btn-sm" onclick="openPostEditor()">＋ ブログ新規投稿</button>
       <button type="button" class="btn btn-sm btn-outline" onclick="savePageData()">HPを保存</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="resetPageDefaults()">初期化</button>
       <button type="button" class="btn btn-sm btn-outline" onclick="openPwModal()">PW変更</button>
       <button type="button" class="btn btn-sm btn-danger" onclick="logout()">ログアウト</button>
     </div>
@@ -155,7 +156,7 @@
 
   <main class="container">
     <section>
-      <div class="section-header"><h2 id="guideHeading">店舗のご案内</h2></div>
+      <div class="section-header"><h2 id="guideHeading">ご案内</h2></div>
       <div id="hpGrid" class="hp-grid"></div>
     </section>
     <section>
@@ -165,7 +166,7 @@
   </main>
 
   <footer>
-    <div id="footerTitle">&copy; 店舗ホームページ</div>
+    <div id="footerTitle">&copy; Web サイト</div>
     <button type="button" id="adminLoginBtn" class="admin-trigger" onclick="openLoginModal()">管理者ログイン</button>
   </footer>
 
@@ -217,7 +218,7 @@
       </div>
       <form onsubmit="applyHeroEdit(event)">
         <div class="form-group">
-          <label for="editHeroTitle">店舗名・メインタイトル</label>
+          <label for="editHeroTitle">サイト名・メインタイトル</label>
           <input type="text" id="editHeroTitle" class="form-control" required />
         </div>
         <div class="form-group">
@@ -226,7 +227,7 @@
         </div>
         <div class="form-group">
           <label for="editGuideHeading">案内エリアの見出し</label>
-          <input type="text" id="editGuideHeading" class="form-control" placeholder="店舗のご案内" />
+          <input type="text" id="editGuideHeading" class="form-control" placeholder="ご案内" />
         </div>
         <div class="form-group">
           <label for="editBlogHeading">ブログエリアの見出し</label>
@@ -347,8 +348,15 @@
   </div>
 
   <script>
+    const DEFAULTS = {
+      title: "サイト名",
+      sub: "ここに紹介文が入ります。",
+      guide: "ご案内",
+      blog: "お知らせ・ブログ",
+      doc: "Web サイト"
+    };
     let adminPw = "";
-    let pageData = { title: "店舗名", sub: "店舗の紹介文が入ります。", heroImg: "", blocks: [], guideHeading: "", blogHeading: "" };
+    let pageData = { title: DEFAULTS.title, sub: DEFAULTS.sub, heroImg: "", blocks: [], guideHeading: "", blogHeading: "" };
     let postsList = [];
     let tempHeroImg = "", tempBlockImg = "", tempPostImg = "";
     const $ = (id) => document.getElementById(id);
@@ -426,13 +434,14 @@
         const d = await apiFetch("/api/page");
         if (d && typeof d === "object") {
           pageData = {
-            title: d.title || "店舗名",
+            title: d.title || DEFAULTS.title,
             sub: d.sub || "",
             heroImg: d.heroImg || "",
             blocks: Array.isArray(d.blocks) ? d.blocks : [],
             guideHeading: d.guideHeading || "",
             blogHeading: d.blogHeading || ""
           };
+          if (!d.title && !d.sub) pageData.sub = DEFAULTS.sub;
         }
       } catch (err) {}
       renderPage();
@@ -441,12 +450,12 @@
       return '<button type="button" class="btn btn-sm ' + style + '" onclick="' + action + '" ' + extra + '>' + label + '</button>';
     }
     function renderPage() {
-      document.title = pageData.title || "店舗ホームページ";
+      document.title = pageData.title || DEFAULTS.doc;
       $("heroTitle").textContent = pageData.title || "";
       $("heroSub").textContent = pageData.sub || "";
-      $("guideHeading").textContent = pageData.guideHeading || "店舗のご案内";
-      $("blogHeading").textContent = pageData.blogHeading || "お知らせ・ブログ";
-      $("footerTitle").textContent = "© " + (pageData.title || "店舗ホームページ");
+      $("guideHeading").textContent = pageData.guideHeading || DEFAULTS.guide;
+      $("blogHeading").textContent = pageData.blogHeading || DEFAULTS.blog;
+      $("footerTitle").textContent = "© " + (pageData.title || DEFAULTS.doc);
       const hero = $("heroSection");
       hero.style.backgroundImage = pageData.heroImg ? "url(" + pageData.heroImg + ")" : "";
       hero.classList.toggle("has-img", !!pageData.heroImg);
@@ -474,6 +483,15 @@
         await apiFetch("/api/page", { method: "POST", body: pageData });
         alert("ホームページの内容を保存しました。");
       } catch (err) { alert("保存に失敗しました。ログイン状態を確認してください。"); }
+    }
+    function resetPageDefaults() {
+      if (!confirm("サイト名・キャッチコピー・見出し・背景画像を初期状態に戻しますか？\n（HP枠とブログ記事は残ります。「HPを保存」を押すまで確定しません）")) return;
+      pageData.title = DEFAULTS.title;
+      pageData.sub = DEFAULTS.sub;
+      pageData.heroImg = "";
+      pageData.guideHeading = "";
+      pageData.blogHeading = "";
+      renderPage();
     }
 
     function openHeroModal() {
@@ -668,23 +686,6 @@
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
     }
-      (function () {
-      const bar = document.querySelector(".admin-bar-actions");
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "btn btn-sm btn-outline";
-      b.textContent = "初期化";
-      b.onclick = resetPageDefaults;
-      bar.insertBefore(b, bar.lastElementChild);
-    })();
-    function resetPageDefaults() {
-      if (!confirm("店舗名・キャッチコピー・見出し・背景画像を初期状態に戻しますか？\n（HP枠とブログ記事は残ります。「HPを保存」を押すまで確定しません）")) return;
-      pageData.title = "店舗名";
-      pageData.sub = "店舗の紹介文が入ります。";
-      pageData.heroImg = "";
-      pageData.guideHeading = "";
-      pageData.blogHeading = "";
-      renderPage();
-    }</script>
+  </script>
 </body>
 </html>
