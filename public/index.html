@@ -668,6 +668,23 @@
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
     }
-  </script>
+      (function () {
+      const bar = document.querySelector(".admin-bar-actions");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-sm btn-outline";
+      b.textContent = "初期化";
+      b.onclick = resetPageDefaults;
+      bar.insertBefore(b, bar.lastElementChild);
+    })();
+    function resetPageDefaults() {
+      if (!confirm("店舗名・キャッチコピー・見出し・背景画像を初期状態に戻しますか？\n（HP枠とブログ記事は残ります。「HPを保存」を押すまで確定しません）")) return;
+      pageData.title = "店舗名";
+      pageData.sub = "店舗の紹介文が入ります。";
+      pageData.heroImg = "";
+      pageData.guideHeading = "";
+      pageData.blogHeading = "";
+      renderPage();
+    }</script>
 </body>
 </html>
